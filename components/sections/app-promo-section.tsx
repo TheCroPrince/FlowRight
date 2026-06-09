@@ -1,8 +1,15 @@
+import QRCode from "qrcode";
 import { QrCode, Smartphone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/container";
 
-export function AppPromoSection() {
+export async function AppPromoSection() {
+  const qrSvg = await QRCode.toString(siteConfig.url, {
+    type: "svg",
+    margin: 0,
+    color: { dark: "#101b3f", light: "#ffffff" }
+  });
+
   return (
     <section className="bg-white py-20" id="app">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
@@ -26,15 +33,11 @@ export function AppPromoSection() {
         <div className="grid gap-5 sm:grid-cols-[0.82fr_1fr] sm:items-end">
           <div className="rounded-lg border border-slate-200 bg-flow-cloud p-5 shadow-sm">
             <QrCode aria-hidden="true" className="h-8 w-8 text-flow-blue" />
-            <div className="mt-5 grid aspect-square grid-cols-5 gap-1 rounded-md bg-white p-3">
-              {Array.from({ length: 25 }).map((_, index) => (
-                <span
-                  key={index}
-                  className={index % 2 === 0 || index === 7 || index === 18 ? "rounded-sm bg-flow-navy" : "rounded-sm bg-cyan-100"}
-                />
-              ))}
-            </div>
-            <p className="mt-4 text-sm font-bold text-slate-600">Demo QR visual</p>
+            <div
+              className="mt-5 aspect-square rounded-md bg-white p-3 [&>svg]:h-full [&>svg]:w-full"
+              dangerouslySetInnerHTML={{ __html: qrSvg }}
+            />
+            <p className="mt-4 text-sm font-bold text-slate-600">Scan to view the FlowRight demo</p>
           </div>
           <div className="rounded-lg bg-flow-navy p-4 shadow-2xl shadow-slate-950/20">
             <div className="rounded-lg bg-white p-4">

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { dispatchHub, locations } from "@/data/locations";
+import { locationReviews } from "@/data/location-reviews";
 import { services } from "@/data/services";
 import { BookingForm } from "@/components/sections/booking-form";
 import { MapFrame } from "@/components/map/map-frame";
 import { PageHero } from "@/components/sections/page-hero";
+import { Reviews } from "@/components/sections/reviews";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { Container } from "@/components/ui/container";
 import { breadcrumbJsonLd, locationJsonLd, serializeJsonLd } from "@/lib/schema";
@@ -105,6 +107,14 @@ export default async function LocationPage({ params }: LocationPageProps) {
           <BookingForm locations={locations} services={services} />
         </Container>
       </section>
+      {locationReviews[location.slug] ? (
+        <Reviews
+          tone="cloud"
+          title={`What ${location.name} homeowners say`}
+          ratingLabel={`Rated 4.9 in ${location.name}`}
+          reviews={locationReviews[location.slug]}
+        />
+      ) : null}
       <ServiceGrid title={`Popular services in ${location.name}`} services={services.filter((service) => service.featured).slice(0, 6)} variant="compact" />
     </main>
   );

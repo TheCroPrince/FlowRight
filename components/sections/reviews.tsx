@@ -2,11 +2,13 @@ import { Star } from "lucide-react";
 import type { Testimonial } from "@/data/testimonials";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
+import { cn } from "@/lib/utils";
 
 type ReviewsProps = {
   title: string;
   ratingLabel: string;
   reviews: Testimonial[];
+  tone?: "white" | "cloud";
 };
 
 function GoogleMark({ className }: { className?: string }) {
@@ -42,9 +44,9 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-export function Reviews({ ratingLabel, reviews, title }: ReviewsProps) {
+export function Reviews({ ratingLabel, reviews, title, tone = "white" }: ReviewsProps) {
   return (
-    <section className="bg-white py-20">
+    <section className={cn("py-20", tone === "cloud" ? "bg-flow-cloud" : "bg-white")}>
       <Container>
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
