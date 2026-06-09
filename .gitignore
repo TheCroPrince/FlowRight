@@ -1,0 +1,54 @@
+
+# Local environment
+.env
+.env.local
+.env.*.local
+*.log
+# Prisma local SQLite database
+prisma/dev.db
+prisma/dev.db-journal
+prisma/*.db
+prisma/*.db-journal
+/prisma/*.db
+/prisma/*.db-journal
+/prisma/migrations/dev.db*
+*.sqlite
+*.sqlite3
+
+# Next.js and Infrastructure
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+.turbo/
+tsconfig.tsbuildinfo
+
+# Agents
+.codex/
+.claude/
+.cursor/
+.DS_Store
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dev-server.*.log
+
+# QA screenshots
+qa-desktop*.png
+qa-mobile*.png
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# JetBrains IntelliJ / PyCharm
+.idea/
+*.iws

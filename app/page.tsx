@@ -1,0 +1,45 @@
+import { locations } from "@/data/locations";
+import { services } from "@/data/services";
+import { testimonials } from "@/data/testimonials";
+import { AppPromoSection } from "@/components/sections/app-promo-section";
+import { CouponsBanner } from "@/components/sections/coupons-banner";
+import { EmergencyStrip } from "@/components/sections/emergency-strip";
+import { FAQ } from "@/components/sections/faq";
+import { FinancingBanner } from "@/components/sections/financing-banner";
+import { Hero } from "@/components/sections/hero";
+import { ProofSection } from "@/components/sections/proof-section";
+import { Reviews } from "@/components/sections/reviews";
+import { ServiceArea } from "@/components/sections/service-area";
+import { ServiceGrid } from "@/components/sections/service-grid";
+import { ServiceSpotlights } from "@/components/sections/service-spotlights";
+import { TrustIntro } from "@/components/sections/trust-intro";
+import { localBusinessJsonLd, serializeJsonLd } from "@/lib/schema";
+
+export default function HomePage() {
+  return (
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(localBusinessJsonLd()) }}
+      />
+      <Hero />
+      <EmergencyStrip />
+      <TrustIntro />
+      <ServiceGrid
+        eyebrow="Our services"
+        title="Plumbing and HVAC help when your home needs it most"
+        description="Whether you are dealing with an urgent leak, a cold house, a clogged drain, or long-term maintenance planning, FlowRight keeps essential systems working safely and efficiently."
+        services={services.filter((service) => service.featured)}
+        variant="featured"
+      />
+      <ProofSection />
+      <ServiceSpotlights />
+      <CouponsBanner />
+      <Reviews ratingLabel="Rated 4.9" reviews={testimonials} title="Customer reviews in Southern Alberta" />
+      <ServiceArea locations={locations} />
+      <FinancingBanner />
+      <AppPromoSection />
+      <FAQ />
+    </main>
+  );
+}

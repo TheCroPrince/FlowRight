@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-flow-navy: #101b3f;
+  --color-flow-blue: #2563eb;
+  --color-flow-cyan: #17c6d3;
+  --color-flow-red: #e53935;
+  --color-flow-gold: #f5b400;
+  --color-flow-slate: #64748b;
+  --color-flow-cloud: #f3f7fb;
+  --color-flow-white: #ffffff;
+  --color-flow-ink: #0b1020;
+  --font-sans: "Aptos", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bahnschrift", "Arial Narrow", "Aptos Display", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --flow-navy: #101b3f;
+  --flow-blue: #2563eb;
+  --flow-cyan: #17c6d3;
+  --flow-red: #e53935;
+  --flow-gold: #f5b400;
+  --flow-slate: #64748b;
+  --flow-cloud: #f3f7fb;
+  --flow-white: #ffffff;
+  --flow-ink: #0b1020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--flow-white);
+  color: var(--flow-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--flow-cyan), white 15%);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--flow-cyan), white 30%);
+  color: var(--flow-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
