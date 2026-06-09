@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/site";
+import type { BlogPost } from "@/data/blog";
 import type { Location } from "@/data/locations";
 import type { Service } from "@/data/services";
 
@@ -70,6 +71,28 @@ export function locationJsonLd(location: Location) {
       addressLocality: location.name,
       addressRegion: location.region,
       addressCountry: "CA"
+    }
+  };
+}
+
+export function blogPostingJsonLd(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.date,
+    articleSection: post.category,
+    url: `${siteConfig.url}/blog/${post.slug}`,
+    mainEntityOfPage: `${siteConfig.url}/blog/${post.slug}`,
+    author: {
+      "@type": "Organization",
+      name: siteConfig.name
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name
     }
   };
 }

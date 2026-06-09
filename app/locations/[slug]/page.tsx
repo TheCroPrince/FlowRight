@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { locations } from "@/data/locations";
+import { dispatchHub, locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { BookingForm } from "@/components/sections/booking-form";
+import { MapFrame } from "@/components/map/map-frame";
 import { PageHero } from "@/components/sections/page-hero";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { Container } from "@/components/ui/container";
@@ -38,6 +39,27 @@ export default async function LocationPage({ params }: LocationPageProps) {
     notFound();
   }
 
+  const mapMarkers = [
+    {
+      lat: location.lat,
+      lng: location.lng,
+      label: location.name,
+      sublabel: `${location.name}, ${location.region}`,
+      primary: true
+    },
+    ...(location.slug === "calgary"
+      ? []
+      : [
+          {
+            lat: dispatchHub.lat,
+            lng: dispatchHub.lng,
+            label: "FlowRight Dispatch",
+            sublabel: "Calgary hub",
+            href: "/locations/calgary"
+          }
+        ])
+  ];
+
   return (
     <main>
       <script
@@ -65,6 +87,19 @@ export default async function LocationPage({ params }: LocationPageProps) {
                   {neighborhood}
                 </div>
               ))}
+            </div>
+            <div className="relative mt-6 overflow-hidden rounded-lg border border-slate-200 shadow-lg shadow-slate-950/10">
+              <div className="pointer-events-none absolute left-3 top-3 z-[500] rounded-md bg-flow-navy/95 px-3 py-2 text-white shadow-lg shadow-slate-950/25">
+                <p className="text-[10px] font-black uppercase text-flow-cyan">Service coverage</p>
+                <p className="text-sm font-black leading-none">{location.name}, {location.region}</p>
+              </div>
+              <MapFrame
+                className="h-[320px] w-full"
+                center={[location.lat, location.lng]}
+                zoom={11}
+                markers={mapMarkers}
+                circle={{ lat: location.lat, lng: location.lng, meters: 22000 }}
+              />
             </div>
           </div>
           <BookingForm locations={locations} services={services} />

@@ -1,9 +1,37 @@
-import { MapPin } from "lucide-react";
 import type { Location } from "@/data/locations";
+import { dispatchHub } from "@/data/locations";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/container";
+import { MapFrame } from "@/components/map/map-frame";
 
 export function ServiceArea({ locations }: { locations: Location[] }) {
+  const lats = [dispatchHub.lat, ...locations.map((location) => location.lat)];
+  const lngs = [dispatchHub.lng, ...locations.map((location) => location.lng)];
+  const bounds: [[number, number], [number, number]] = [
+    [Math.min(...lats), Math.min(...lngs)],
+    [Math.max(...lats), Math.max(...lngs)]
+  ];
+
+  const markers = [
+    {
+      lat: dispatchHub.lat,
+      lng: dispatchHub.lng,
+      label: "FlowRight Dispatch",
+      sublabel: "Calgary hub · 7 days a week",
+      href: "/locations/calgary",
+      primary: true
+    },
+    ...locations
+      .filter((location) => location.slug !== "calgary")
+      .map((location) => ({
+        lat: location.lat,
+        lng: location.lng,
+        label: location.name,
+        sublabel: `${location.name}, ${location.region}`,
+        href: `/locations/${location.slug}`
+      }))
+  ];
+
   return (
     <section className="bg-flow-cloud py-20">
       <Container className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
@@ -28,24 +56,17 @@ export function ServiceArea({ locations }: { locations: Location[] }) {
           </div>
         </div>
 
-        <div className="relative min-h-[420px] overflow-hidden rounded-lg border border-slate-200 bg-white p-5 shadow-xl shadow-slate-950/10">
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(37,99,235,0.08)_1px,transparent_1px),linear-gradient(0deg,rgba(37,99,235,0.08)_1px,transparent_1px)] bg-[size:44px_44px]" />
-          <div className="absolute left-[42%] top-[42%] h-32 w-32 rounded-full border-2 border-flow-cyan bg-cyan-100/40" />
-          <div className="absolute left-[35%] top-[34%] h-56 w-56 rounded-full border border-flow-blue/25" />
-          <div className="relative z-10 flex h-full min-h-[380px] flex-col justify-between">
-            <div className="w-fit rounded-lg bg-flow-navy p-4 text-white shadow-lg shadow-slate-950/25">
-              <p className="text-xs font-black uppercase text-flow-cyan">{siteConfig.shortName} dispatch</p>
-              <p className="mt-1 text-2xl font-black">Calgary hub</p>
-            </div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              {locations.slice(0, 4).map((location) => (
-                <div key={location.slug} className="flex items-center gap-2 rounded-md bg-white/95 p-3 text-sm font-bold text-flow-navy shadow-sm">
-                  <MapPin aria-hidden="true" className="h-4 w-4 text-flow-red" />
-                  {location.name}, {location.region}
-                </div>
-              ))}
-            </div>
+        <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl shadow-slate-950/10">
+          <div className="pointer-events-none absolute left-4 top-4 z-[500] rounded-lg bg-flow-navy/95 p-3 text-white shadow-lg shadow-slate-950/25 backdrop-blur">
+            <p className="text-[11px] font-black uppercase text-flow-cyan">{siteConfig.shortName} dispatch</p>
+            <p className="text-lg font-black leading-none">Calgary hub</p>
           </div>
+          <MapFrame
+            className="h-[300px] w-full sm:h-[460px]"
+            bounds={bounds}
+            markers={markers}
+            circle={{ lat: dispatchHub.lat, lng: dispatchHub.lng, meters: dispatchHub.radiusMeters }}
+          />
         </div>
       </Container>
     </section>

@@ -2,6 +2,7 @@ import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
 import { AppPromoSection } from "@/components/sections/app-promo-section";
+import { BlogHighlights } from "@/components/sections/blog-highlights";
 import { CouponsBanner } from "@/components/sections/coupons-banner";
 import { EmergencyStrip } from "@/components/sections/emergency-strip";
 import { FAQ } from "@/components/sections/faq";
@@ -39,6 +40,7 @@ export default function HomePage() {
       <ServiceArea locations={locations} />
       <FinancingBanner />
       <AppPromoSection />
+      <BlogHighlights />
       <FAQ />
     </main>
   );

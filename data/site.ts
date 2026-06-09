@@ -37,6 +37,7 @@ export const siteConfig = {
     { label: "Drains", href: "/services#drains" },
     { label: "Commercial", href: "/services#commercial" },
     { label: "Water Quality", href: "/services#water-quality" },
+    { label: "Blog", href: "/blog" },
     { label: "Coupons", href: "/coupons" }
   ],
   utilityNav: [

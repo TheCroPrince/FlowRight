@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 export function SiteFooter() {
   const footerLinks = [
     { label: "Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
     { label: "Coupons", href: "/coupons" },
     { label: "Financing", href: "/financing" },
     { label: "Contact", href: "/contact" },
