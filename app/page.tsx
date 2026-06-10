@@ -14,14 +14,15 @@ import { ServiceArea } from "@/components/sections/service-area";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { ServiceSpotlights } from "@/components/sections/service-spotlights";
 import { TrustIntro } from "@/components/sections/trust-intro";
-import { localBusinessJsonLd, serializeJsonLd } from "@/lib/schema";
+import { siteConfig } from "@/data/site";
+import { faqPageJsonLd, localBusinessJsonLd, serializeJsonLd } from "@/lib/schema";
 
 export default function HomePage() {
   return (
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(localBusinessJsonLd()) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd([localBusinessJsonLd(), faqPageJsonLd(siteConfig.faq)]) }}
       />
       <Hero />
       <EmergencyStrip />

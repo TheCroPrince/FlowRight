@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { PageHero } from "@/components/sections/page-hero";
+import { ServiceDayTimeline } from "@/components/sections/service-day-timeline";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -94,6 +95,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </aside>
         </Container>
       </section>
+      <ServiceDayTimeline service={service} />
       <ServiceGrid title="Related services" services={related} variant="compact" />
       <section className="bg-flow-cloud py-14">
         <Container>

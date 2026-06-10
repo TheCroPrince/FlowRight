@@ -13,7 +13,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { breadcrumbJsonLd, serializeJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, faqPageJsonLd, serializeJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Financing",
@@ -34,12 +34,13 @@ export default function FinancingPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(
+          __html: serializeJsonLd([
+            faqPageJsonLd(financingFaq),
             breadcrumbJsonLd([
               { name: "Home", item: "/" },
               { name: "Financing", item: "/financing" }
             ])
-          )
+          ])
         }}
       />
       <PageHero

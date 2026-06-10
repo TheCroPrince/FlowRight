@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { dispatchHub, locations } from "@/data/locations";
+import { locationFaqs } from "@/data/location-faqs";
 import { locationReviews } from "@/data/location-reviews";
 import { services } from "@/data/services";
 import { BookingForm } from "@/components/sections/booking-form";
+import { FaqAccordion } from "@/components/sections/faq-accordion";
 import { MapFrame } from "@/components/map/map-frame";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reviews } from "@/components/sections/reviews";
 import { ServiceGrid } from "@/components/sections/service-grid";
 import { Container } from "@/components/ui/container";
-import { breadcrumbJsonLd, locationJsonLd, serializeJsonLd } from "@/lib/schema";
+import { breadcrumbJsonLd, faqPageJsonLd, locationJsonLd, serializeJsonLd } from "@/lib/schema";
 
 type LocationPageProps = {
   params: Promise<{ slug: string }>;
@@ -62,6 +64,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
         ])
   ];
 
+  const faqs = locationFaqs[location.slug] ?? [];
+
   return (
     <main>
       <script
@@ -69,6 +73,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd([
             locationJsonLd(location),
+            ...(faqs.length > 0 ? [faqPageJsonLd(faqs)] : []),
             breadcrumbJsonLd([
               { name: "Home", item: "/" },
               { name: "Locations", item: "/locations/calgary" },
@@ -116,6 +121,9 @@ export default async function LocationPage({ params }: LocationPageProps) {
         />
       ) : null}
       <ServiceGrid title={`Popular services in ${location.name}`} services={services.filter((service) => service.featured).slice(0, 6)} variant="compact" />
+      {faqs.length > 0 ? (
+        <FaqAccordion eyebrow={`${location.name} FAQ`} title={`Common questions from ${location.name} homeowners`} items={faqs} />
+      ) : null}
     </main>
   );
 }
