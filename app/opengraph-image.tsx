@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site";
 
-export const alt = "FlowRight Plumbing & HVAC - Calgary & Southern Alberta";
+export const alt = "FlowRight Plumbing & HVAC website demo by Armatir";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

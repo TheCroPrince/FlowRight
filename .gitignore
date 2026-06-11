@@ -1,8 +1,7 @@
 
 # Local environment
-.env
-.env.local
-.env.*.local
+.env*
+!.env.example
 *.log
 # Prisma local SQLite database
 prisma/dev.db
@@ -44,6 +43,9 @@ dev-server.*.log
 # QA screenshots
 qa-desktop*.png
 qa-mobile*.png
+coverage/
+test-results/
+playwright-report/
 
 # Windows
 Thumbs.db

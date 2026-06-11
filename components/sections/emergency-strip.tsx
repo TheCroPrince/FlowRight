@@ -2,8 +2,8 @@ import { AlertTriangle, ArrowRight } from "lucide-react";
 
 export function EmergencyStrip({
   href = "/book",
-  label = "Schedule urgent service",
-  message = "Free estimates. No extra charge for evening service."
+  label = "Start simulated request",
+  message = "Demo urgent-service flow. No real dispatch is available."
 }: {
   href?: string;
   label?: string;

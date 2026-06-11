@@ -19,7 +19,7 @@ export default function TermsPage() {
         <Container className="max-w-3xl">
           <h2 className="font-display text-3xl font-black text-flow-navy">No real services</h2>
           <p className="mt-4 leading-7 text-slate-700">
-            FlowRight Plumbing & HVAC is a fictional demo company. Service requests, coupons, financing language, reviews, and app promotion are sample content for portfolio presentation.
+            FlowRight Plumbing & HVAC is a fictional demo company. Service requests, coupons, financing language, reviews, and app promotion are sample content for this project.
           </p>
           <h2 className="mt-10 font-display text-3xl font-black text-flow-navy">No professional advice</h2>
           <p className="mt-4 leading-7 text-slate-700">

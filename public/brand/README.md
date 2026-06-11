@@ -1,14 +1,11 @@
 # Brand Assets
 
-Place original FlowRight assets here.
+I use this folder for public media in the FlowRight demo.
 
-Suggested files:
+Current assets:
 
 ```txt
-flowright-logo.svg
-flowright-mark.svg
-favicon.svg
-og-image.png
+flowright-hero-van.png
 ```
 
-Do not place competitor screenshots or copied brand assets in this production folder.
+Keep this folder limited to original, licensed, or project-specific assets.

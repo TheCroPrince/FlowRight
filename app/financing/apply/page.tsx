@@ -51,8 +51,8 @@ export default function FinancingApplyPage() {
             <div className="mt-5 flex items-start gap-3 rounded-lg border border-slate-200 p-5">
               <ShieldCheck aria-hidden="true" className="mt-0.5 h-6 w-6 shrink-0 text-flow-blue" />
               <p className="text-sm font-semibold leading-6 text-slate-600">
-                Pre-qualification uses a soft check that does not affect your credit score. A hard check may apply before final
-                approval on larger amounts.
+                In a real financing integration, credit-check language would need to match the lender terms. This demo does not run
+                soft or hard checks.
               </p>
             </div>
           </div>

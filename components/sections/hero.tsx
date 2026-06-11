@@ -51,7 +51,7 @@ export function Hero() {
           </p>
 
           <div className="mt-8 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-extrabold uppercase text-flow-red">Call for Service:</p>
+            <p className="text-sm font-extrabold uppercase text-flow-red">Demo service line:</p>
             <a className="mt-1 block font-display text-4xl font-black text-flow-navy sm:text-5xl" href={siteConfig.phoneHref}>
               {siteConfig.phoneDisplay}
             </a>
@@ -64,7 +64,7 @@ export function Hero() {
             </Button>
             <Button href={siteConfig.phoneHref} size="lg" variant="light">
               <Phone aria-hidden="true" className="h-5 w-5" />
-              Call Now
+              Call Demo Line
             </Button>
           </div>
 

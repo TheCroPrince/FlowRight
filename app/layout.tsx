@@ -7,16 +7,45 @@ import { LocationCtaBar } from "@/components/sections/location-cta-bar";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
 
+const metadataTitle = "FlowRight - Plumbing & HVAC Demo";
+const metadataDescription = siteConfig.description;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} - Calgary & Southern Alberta`,
-    template: `%s - ${siteConfig.shortName}`
+    default: metadataTitle,
+    template: `%s | ${siteConfig.shortName} Demo`
   },
-  description: siteConfig.description,
+  description: metadataDescription,
   robots: {
     index: false,
-    follow: false
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false
+    }
+  },
+  openGraph: {
+    title: metadataTitle,
+    description: metadataDescription,
+    url: siteConfig.url,
+    siteName: "FlowRight Demo by Armatir",
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "FlowRight Plumbing & HVAC website demo by Armatir"
+      }
+    ],
+    locale: "en_CA",
+    type: "website"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: metadataTitle,
+    description: metadataDescription,
+    images: [`${siteConfig.url}/twitter-image`]
   }
 };
 

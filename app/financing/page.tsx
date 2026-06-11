@@ -49,7 +49,6 @@ export default function FinancingPage() {
         description="Home systems rarely break down at a convenient time. FlowRight financing helps you approve essential plumbing and HVAC work now and spread the cost into manageable payments."
       />
 
-      {/* Intro + primary CTA */}
       <section className="bg-white py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
@@ -92,7 +91,6 @@ export default function FinancingPage() {
         </Container>
       </section>
 
-      {/* When financing makes sense */}
       <section className="bg-flow-cloud py-20">
         <Container>
           <div className="max-w-3xl">
@@ -122,7 +120,6 @@ export default function FinancingPage() {
         </Container>
       </section>
 
-      {/* Plans */}
       <section className="bg-white py-20">
         <Container>
           <div className="max-w-3xl">
@@ -161,7 +158,6 @@ export default function FinancingPage() {
         </Container>
       </section>
 
-      {/* How it works */}
       <section className="bg-flow-navy py-20 text-white">
         <Container>
           <div className="max-w-3xl">
@@ -182,7 +178,6 @@ export default function FinancingPage() {
         </Container>
       </section>
 
-      {/* Requirements + CTA */}
       <section className="bg-white py-20">
         <Container className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
           <div>

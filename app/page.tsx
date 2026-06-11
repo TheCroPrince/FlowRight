@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
@@ -16,6 +17,12 @@ import { ServiceSpotlights } from "@/components/sections/service-spotlights";
 import { TrustIntro } from "@/components/sections/trust-intro";
 import { siteConfig } from "@/data/site";
 import { faqPageJsonLd, localBusinessJsonLd, serializeJsonLd } from "@/lib/schema";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/"
+  }
+};
 
 export default function HomePage() {
   return (

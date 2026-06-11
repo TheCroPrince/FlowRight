@@ -3,11 +3,11 @@ export const siteConfig = {
   shortName: "FlowRight",
   tagline: "Precision plumbing for modern homes and businesses. Reliable flow. Expert care.",
   description:
-    "Premium plumbing, HVAC, drain cleaning, water quality, and water cleanup services for Calgary and Southern Alberta homes and businesses.",
-  url: "https://flowright.example",
+    "A premium Plumbing & HVAC website demo by Armatir, showcasing modern service pages, smooth navigation, and reusable client-ready website components.",
+  url: "https://flowright.armatir.com",
   phoneDisplay: "403-555-0148",
   phoneHref: "tel:4035550148",
-  email: "hello@flowright.example",
+  email: "demo@flowright.armatir.com",
   address: "240 Demo Service Road SW, Calgary, AB",
   serviceAreaLabel: "Calgary & Southern Alberta",
   serviceAreaCommunities: [
@@ -24,7 +24,7 @@ export const siteConfig = {
   secondaryCta: "Call Now",
   heroImage: "/brand/flowright-hero-van.png",
   demoDisclaimer:
-    "FlowRight Plumbing & HVAC is a fictional demo company created for portfolio presentation purposes.",
+    "Demo website by Armatir. FlowRight is a fictional demo company created to showcase premium Plumbing & HVAC web design.",
   appPromo: {
     headline: "Get the FlowRight Home App",
     subtext: "Easy scheduling, maintenance reminders, and service history.",
