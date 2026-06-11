@@ -7,7 +7,7 @@ import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
-export function Hero() {
+export function Hero({ appQrSvg }: { appQrSvg?: string }) {
   const reduceMotion = useReducedMotion();
   const initial = reduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 };
 
@@ -50,11 +50,32 @@ export function Hero() {
             Premium plumbing and HVAC support for Calgary and Southern Alberta homes, properties, and small businesses.
           </p>
 
-          <div className="mt-8 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-extrabold uppercase text-flow-red">Demo service line:</p>
-            <a className="mt-1 block font-display text-4xl font-black text-flow-navy sm:text-5xl" href={siteConfig.phoneHref}>
-              {siteConfig.phoneDisplay}
-            </a>
+          <div className="mt-8 flex flex-col gap-5 rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-extrabold uppercase text-flow-red">Demo service line:</p>
+              <a className="mt-1 block whitespace-nowrap font-display text-4xl font-black text-flow-navy" href={siteConfig.phoneHref}>
+                {siteConfig.phoneDisplay}
+              </a>
+              <p className="mt-2 text-sm font-bold text-slate-500">One number for plumbing, HVAC, drains & cleanup</p>
+            </div>
+            {appQrSvg ? (
+              <a
+                aria-label="Scan or tap to preview the FlowRight Home App"
+                className="group flex shrink-0 items-center gap-4 rounded-md border border-slate-200 bg-flow-cloud p-3 pr-4 transition hover:border-flow-blue hover:bg-white"
+                href="#app"
+              >
+                <span
+                  className="block h-20 w-20 shrink-0 rounded-sm bg-white p-1.5 [&>svg]:h-full [&>svg]:w-full"
+                  dangerouslySetInnerHTML={{ __html: appQrSvg }}
+                />
+                <span className="max-w-[9.5rem]">
+                  <span className="block text-xs font-black uppercase text-flow-blue">FlowRight Home App</span>
+                  <span className="mt-1 block text-xs font-bold leading-5 text-slate-600">
+                    Scan to preview booking, reminders & history
+                  </span>
+                </span>
+              </a>
+            ) : null}
           </div>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">

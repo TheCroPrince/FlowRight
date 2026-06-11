@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import QRCode from "qrcode";
 import { locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
 import { AppPromoSection } from "@/components/sections/app-promo-section";
+import { ArmatirBanner } from "@/components/sections/armatir-banner";
 import { BlogHighlights } from "@/components/sections/blog-highlights";
 import { CouponsBanner } from "@/components/sections/coupons-banner";
 import { EmergencyStrip } from "@/components/sections/emergency-strip";
@@ -24,14 +26,20 @@ export const metadata: Metadata = {
   }
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const appQrSvg = await QRCode.toString(siteConfig.url, {
+    type: "svg",
+    margin: 0,
+    color: { dark: "#101b3f", light: "#ffffff" }
+  });
+
   return (
     <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([localBusinessJsonLd(), faqPageJsonLd(siteConfig.faq)]) }}
       />
-      <Hero />
+      <Hero appQrSvg={appQrSvg} />
       <EmergencyStrip />
       <TrustIntro />
       <ServiceGrid
@@ -50,6 +58,7 @@ export default function HomePage() {
       <AppPromoSection />
       <BlogHighlights />
       <FAQ />
+      <ArmatirBanner />
     </main>
   );
 }

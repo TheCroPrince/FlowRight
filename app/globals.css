@@ -26,48 +26,49 @@
   --flow-ink: #0b1020;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  margin: 0;
-  background: var(--flow-white);
-  color: var(--flow-ink);
-  font-family: var(--font-sans);
-  text-rendering: optimizeLegibility;
-}
+  body {
+    margin: 0;
+    background: var(--flow-white);
+    color: var(--flow-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
 
-a {
-  text-decoration: none;
-}
+  a {
+    text-decoration: none;
+  }
 
-button,
-a,
-input,
-select,
-textarea {
-  font: inherit;
-}
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--flow-cyan), white 15%);
-  outline-offset: 3px;
-}
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--flow-cyan), white 15%);
+    outline-offset: 3px;
+  }
 
-::selection {
-  background: color-mix(in srgb, var(--flow-cyan), white 30%);
-  color: var(--flow-navy);
-}
+  ::selection {
+    background: color-mix(in srgb, var(--flow-cyan), white 30%);
+    color: var(--flow-navy);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+    }
   }
 }

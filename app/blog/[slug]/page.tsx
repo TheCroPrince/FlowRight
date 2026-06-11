@@ -62,14 +62,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <section className="bg-flow-cloud py-14">
         <Container className="max-w-3xl">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-flow-blue hover:text-flow-navy">
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-            All articles
-          </Link>
-          <p className="mt-6 inline-block rounded-full bg-flow-blue/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-flow-blue">
-            {post.category}
-          </p>
-          <h1 className="mt-4 font-display text-4xl font-black leading-tight text-flow-navy sm:text-5xl">{post.title}</h1>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-flow-blue hover:text-flow-navy">
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              All articles
+            </Link>
+            <p className="rounded-full bg-flow-blue/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-flow-blue">
+              {post.category}
+            </p>
+          </div>
+          <h1 className="mt-6 font-display text-4xl font-black leading-tight text-flow-navy sm:text-5xl">{post.title}</h1>
           <p className="mt-5 text-lg leading-8 text-slate-700">{post.excerpt}</p>
           <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-bold text-slate-500">
             <span className="inline-flex items-center gap-2">
