@@ -50,8 +50,8 @@ export default function LeafletMap({ markers, center, zoom = 11, bounds, circle 
       className="z-0 bg-flow-cloud"
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attribution/">CARTO</a>'
+        url="https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_5pp0_1_79ef1318fa4ea2d40f80bb52"
       />
       <ZoomControl position="bottomright" />
       {circle ? (
@@ -64,6 +64,7 @@ export default function LeafletMap({ markers, center, zoom = 11, bounds, circle 
       {markers.map((marker) => (
         <Marker
           key={`${marker.lat}-${marker.lng}-${marker.label}`}
+          title={marker.label}
           position={[marker.lat, marker.lng]}
           icon={pinIcon(marker.primary)}
         >
